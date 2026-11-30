@@ -54,6 +54,44 @@ Aspire sender disse inn til appen som miljøvariabler. Appen stopper med en feil
 
 Webappen bygges fra `Prosjekt/Prosjekt/Dockerfile` i flere steg, og kjører som en vanlig bruker uten root-tilgang. Databasen lagres i et Docker-volum, så dataene overlever omstart.
 
+## Tilgang til databasen
+
+Databasen kjører i en container som heter `mariadbcontainer-` og noen tilfeldige bokstaver. Appen må være startet.
+
+### Via Docker Desktop (enklest)
+1. Åpne Docker Desktop og gå til **Containers**.
+2. Klikk på containeren som starter med `mariadbcontainer`.
+3. Velg fanen **Exec**.
+4. Skriv inn denne kommandoen og trykk Enter:
+   ```
+   mariadb -uroot -p"$MYSQL_ROOT_PASSWORD" Mapdb
+   ```
+
+### Via PowerShell
+Finn navnet på containeren:
+```
+docker ps --filter "name=mariadbcontainer" --format "{{.Names}}"
+```
+Logg inn som root (bytt ut `<navn>` med navnet over):
+```
+docker exec -it <navn> sh -c 'mariadb -uroot -p"$MYSQL_ROOT_PASSWORD" Mapdb'
+```
+Eller logg inn som appens egen bruker, med passordet du valgte i `db-app-passord`:
+```
+docker exec -it <navn> mariadb -u appbruker -p Mapdb
+```
+
+`$MYSQL_ROOT_PASSWORD` er root-passordet som Aspire har laget. Det ligger inne i containeren, så du trenger ikke vite det selv.
+
+### Nyttige kommandoer
+```sql
+SHOW TABLES;
+SELECT Email FROM AspNetUsers;
+SELECT Name, Status FROM Needs;
+SHOW GRANTS FOR 'appbruker'@'%';
+```
+Skriv `exit` for å gå ut.
+
 ## Database og migreringer
 
 Ny migrering (fra mappen `Prosjekt`):
