@@ -13,32 +13,34 @@ De kjøres også automatisk i GitHub Actions på hver pull request og push mot `
 
 | Testklasse | Hva testes | Antall |
 |---|---|---|
-| `AccountControllerTest` | Innlogging, lockout, samme feilmelding ved ukjent e-post og feil passord, open redirect, registrering, opprette bruker (bare admin), glemt og tilbakestilling av passord | 35 |
-| `NeedControllerTest` | Opprette, redigere og slette behov, validering, statusflyt, matching, tildeling, løst/uløst, telefonnummer per rolle | 56 |
-| `ResourceControllerTest` | Opprette, redigere og slette ressurser, validering, at brukere bare ser og endrer egne ressurser | 37 |
+| `AccountControllerTest` | Innlogging, lockout, samme feilmelding ved ukjent e-post og feil passord, open redirect, registrering, opprette bruker (bare admin), glemt og tilbakestilling av passord | 42 |
+| `NeedControllerTest` | Opprette, redigere og slette behov, validering, statusflyt, matching, tildeling, løst/uløst, telefonnummer per rolle | 65 |
+| `ResourceControllerTest` | Opprette, redigere og slette ressurser, validering, at brukere bare ser og endrer egne ressurser | 38 |
 | `ExportControllerTest` | CSV og GeoJSON: filtrering, sortering, norske kategorinavn, semikolon i tekst, UTC-tid | 9 |
 | `ProfileControllerTest` | Vise profil og endre telefonnummer | 4 |
 | `NotificationControllerTest` | Vise varsler | 3 |
 | `HomeControllerTest` | Visninger og feilside | 3 |
 | `NeedRepositoryTest`, `ResourceRepositoryTest`, `NotificationRepositoryTest` | Lagring og spørringer mot SQLite | 20 |
-| `EntryStatusFlowTest` | Regler for statusflyt | 4 |
+| `EntryStatusFlowTest` | Regler for statusflyt | 11 |
 | `DataSeederTest` | Eksempeldata: ingen duplikater, riktige eiere, fornuftige datoer | 10 |
-| `SecurityHeadersTest` | Sikkerhetsheadere og CSP-nonce | 5 |
+| `SecurityHeadersTest` | Sikkerhetsheadere og CSP-nonce | 12 |
 | `NotificationBellViewComponentTest` | Antall uleste varsler i menyen | 2 |
-| **Totalt** | | **188** |
+| **Totalt** | | **219** |
 
-Antallet er antall testmetoder. `[Theory]`-tester kjøres med flere verdier, så antall kjøringer er høyere.
+Antallet er antall testmetoder.
 
 ### Resultater
 
 | Kjøring | Resultat |
 |---|---|
-| Siste kjøring på `main` | **(fyll inn: antall bestått / totalt)** |
-| Kodedekning | **(fyll inn fra CI-kommentaren på PR-en)** |
+| Siste kjøring på `main` | **(219 / 219)** |
+| Kodedekning | **(74%)** |
 
 ## Brukervennlighetstesting
 
-**(Fyll inn: hvem som testet, når og hvordan, for eksempel tilbakemelding fra læringsassistent, medstudenter eller tenk-høyt-tester.)**
+**Læringsassistenene ** har gitt oss tilbakemeldinger underveis i prosjektet, når vi har vist dem løsningen under sprint reviews, innleveringer og kontinuerlig hjelp gjennom Discord. 
+
+**Medstudenter** testet løsningen før EXPO. De brukte appen uten veiledning, og kom med konkrete forslag til forbedringer. 
 
 | # | Tilbakemelding | Endring vi gjorde | Status |
 |---|---|---|---|
@@ -47,22 +49,23 @@ Antallet er antall testmetoder. `[Theory]`-tester kjøres med flere verdier, så
 | 3 | Felt ble ikke validert mens man skrev | Validering mens man fyller ut skjemaene | Løst |
 | 4 | Vanskelig å se hvor man har plassert et behov eller en ressurs | Markør i kartet der man klikker eller søker | Løst |
 | 5 | Ingen bekreftelse ved utlogging | Bekreftelsesdialog før utlogging | Løst |
-| 6 | **(fyll inn)** | | |
+| 6 | Fargevalg på nettside | Innført farger ift 60 - 30 - 10 regelen | Løst
+
 
 ## Sikkerhetstesting
 
 | # | Scenario | Forventet | Testet med | Resultat |
 |---|---|---|---|---|
-| 1 | 10 feil passord på rad | Kontoen låses | Enhetstest + manuelt | **(fyll inn)** |
-| 2 | Ressursleverandør åpner `/Need/Overview` | Tilgang nektet | Manuelt | **(fyll inn)** |
-| 3 | Ressursleverandør prøver å redigere en annens ressurs (endrer ID i URL) | Nektes | Enhetstest + manuelt | **(fyll inn)** |
-| 4 | Koordinator åpner `/Account/CreateUser` | Tilgang nektet | Enhetstest + manuelt | **(fyll inn)** |
-| 5 | Innlogging med `returnUrl` til et annet nettsted | Blir på vårt nettsted | Enhetstest | **(fyll inn)** |
-| 6 | POST uten antiforgery-token | Avvises (400) | Manuelt | **(fyll inn)** |
-| 7 | `<script>alert(1)</script>` i navn på behov | Vises som tekst, kjøres ikke | Manuelt | **(fyll inn)** |
-| 8 | `' OR 1=1 --` i søk og skjemaer | Behandles som vanlig tekst | Manuelt | **(fyll inn)** |
-| 9 | `appbruker` prøver `CREATE TABLE` i databasen | `command denied` | Manuelt i containeren | **(fyll inn)** |
-| 10 | Sikkerhetsheadere på svar | CSP, `X-Frame-Options` osv. er satt | Enhetstest + nettleserens utviklerverktøy | **(fyll inn)** |
+| 1 | 10 feil passord på rad | Kontoen låses | Enhetstest + manuelt | **(Oppfylt)** |
+| 2 | Ressursleverandør åpner `/Need/Overview` | Tilgang nektet | Manuelt | **(Oppfylt)** |
+| 3 | Ressursleverandør prøver å redigere en annens ressurs (endrer ID i URL) | Nektes | Enhetstest + manuelt | **(Oppfylt)** |
+| 4 | Koordinator åpner `/Account/CreateUser` | Tilgang nektet | Enhetstest + manuelt | **(Oppfylt)** |
+| 5 | Innlogging med `returnUrl` til et annet nettsted | Blir på vårt nettsted | Enhetstest | **(Oppfylt)** |
+| 6 | POST uten antiforgery-token | Avvises (400) | Manuelt | **(Oppfylt)** |
+| 7 | `<script>alert(1)</script>` i navn på behov | Vises som tekst, kjøres ikke | Manuelt | **(Oppfylt)** |
+| 8 | `' OR 1=1 --` i søk og skjemaer | Behandles som vanlig tekst | Manuelt | **(Oppfylt)** |
+| 9 | `appbruker` prøver `CREATE TABLE` i databasen | `command denied` | Manuelt i containeren | **(Oppfylt)** |
+| 10 | Sikkerhetsheadere på svar | CSP, `X-Frame-Options` osv. er satt | Enhetstest + nettleserens utviklerverktøy | **(Oppfylt)** |
 
 ## Manuelle funksjonstester
 
