@@ -68,15 +68,15 @@ Antallet er antall testmetoder. `[Theory]`-tester kjøres med flere verdier, så
 
 | # | Scenario | Forventet | Resultat |
 |---|---|---|---|
-| 1 | Start via AppHost på en ren maskin | Alle tjenester blir grønne, appen svarer på port 5027 | **(fyll inn)** |
-| 2 | Registrere ny ressursleverandør | Brukeren opprettes og kan logge inn | **(fyll inn)** |
-| 3 | Admin oppretter en koordinator | Koordinatoren kan logge inn og ser Oversikt | **(fyll inn)** |
-| 4 | Glemt passord | Lenke i loggen, nytt passord virker | **(fyll inn)** |
-| 5 | Behov og ressurs med tomme eller ugyldige felt | Feilmelding, ingen krasj | **(fyll inn)** |
-| 6 | Registrere behov med tegnet område | Området og arealet vises i kartet | **(fyll inn)** |
-| 7 | Matche og tildele en ressurs | Ressursen vises som tildelt, eieren får varsel | **(fyll inn)** |
-| 8 | Endre status fra Ny direkte til Løst | Avvises med feilmelding | **(fyll inn)** |
-| 9 | Markere behov som løst | Ressursene leveres tilbake, eieren får varsel | **(fyll inn)** |
-| 10 | Eksport til CSV og GeoJSON | Filen lastes ned, æøå er riktige | **(fyll inn)** |
-| 11 | Ukjent adresse | 404-siden vises | **(fyll inn)** |
-| 12 | Stopp og start Aspire | Dataene er fortsatt der | **(fyll inn)** |
+| 1 | Start via AppHost på en ren maskin | Alle tjenester blir grønne, appen svarer på port 5027 | **(Oppfylt)** |
+| 2 | Registrere ny ressursleverandør | Brukeren opprettes og kan logge inn | **(Oppfylt)** |
+| 3 | Admin oppretter en koordinator | Koordinatoren kan logge inn og ser Oversikt | **(Oppfylt)** |
+| 4 | Glemt passord | Lenke i loggen, nytt passord virker | **(Oppfylt)** |
+| 5 | Behov og ressurs med tomme eller ugyldige felt | Feilmelding, ingen krasj | **(Oppfylt)** |
+| 6 | Registrere behov med tegnet område | Området og arealet vises i kartet | **(Oppfylt)** |
+| 7 | Matche og tildele en ressurs | Ressursen vises som tildelt, eieren får varsel | **(Oppfylt)** |
+| 8 | Endre status fra Ny direkte til Løst | Avvises med feilmelding | **(Oppfylt)** |
+| 9 | Markere behov som løst | Ressursene leveres tilbake, eieren får varsel | **(Oppfylt)** |
+| 10 | Eksport til CSV og GeoJSON | Filen lastes ned, æøå er riktige | **(Oppfylt)** |
+| 11 | Ukjent adresse | 404-siden vises | **(Oppfylt)** |
+| 12 | Stopp og start Aspire | Dataene er fortsatt der | **(Oppfylt)** |
